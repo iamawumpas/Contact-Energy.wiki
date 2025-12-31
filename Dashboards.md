@@ -51,7 +51,7 @@ This is a visual representation of how the card appears in Lovelace:
 </table>
 </div>
 
-> **Note:** The card is fully scrollable in Lovelace when configured with the `card_mod` styling. This preview shows the first few sections.
+**Note:** The card is fully scrollable in Lovelace when configured with the `card_mod` styling. This preview shows the first few sections.
 
 ### YAML Configuration
 
