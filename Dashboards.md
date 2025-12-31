@@ -234,7 +234,6 @@ icon: mdi:currency-usd</code></pre>
 
 Show upcoming payment information:
 
-
 <table>
   <tr>
     <td style="vertical-align: top; padding-right: 12px;">
@@ -252,7 +251,7 @@ entities:
     name: Due Date
   - entity: sensor.my_address_icp123_days_until_overdue
     name: Days Remaining
-    icon: mdi:calendar-clock
+    icon: mdi:calendar-clock</code></pre>
     </td>
   </tr>
 </table>
