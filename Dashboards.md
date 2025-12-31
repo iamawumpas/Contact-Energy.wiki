@@ -51,7 +51,7 @@ This is a visual representation of how the card appears in Lovelace:
 </table>
 </div>
 
-**Note:** The card is fully scrollable in Lovelace when configured with the `card_mod` styling. This preview shows the first few sections.
+> **Note:** The card is fully scrollable in Lovelace when configured with the `card_mod` styling. This preview shows the first few sections.
 
 ### YAML Configuration
 
@@ -222,13 +222,10 @@ Display just your current balance:
     </td>
     <td style="vertical-align: top;">
       <strong>YAML</strong>
-
-```yaml
-type: entity
+      <pre><code>type: entity
 entity: sensor.my_address_icp123_current_balance
 name: Account Balance
-icon: mdi:currency-usd
-```
+icon: mdi:currency-usd</code></pre>
     </td>
   </tr>
 </table>
