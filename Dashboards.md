@@ -204,7 +204,7 @@ card_mod:
 3. **Adjust height**: Modify `height: 500px` to fit your sidebar
 4. **Add/Remove groups**: Modify the `groups` list to show only sensors you want
 
-**Note:** This card requires the [card-mod](https://github.com/thomasloven/lovelace-card-mod) custom component for styling.
+> **Note:** This card requires the [card-mod](https://github.com/thomasloven/lovelace-card-mod) custom component for styling.
 
 ---
 
