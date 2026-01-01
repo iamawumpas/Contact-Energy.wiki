@@ -46,9 +46,9 @@ This is intentional to minimize API load and respect Contact Energy's systems. T
 Yes! Use the **`contact_energy.refresh_data`** service to manually trigger an immediate data refresh:
 
 **Method 1: Developer Tools**
-1. Go to Developer Tools → Services
-2. Select service: `contact_energy.refresh_data`
-3. Click "Call Service"
+1. Go to Developer Tools → Actions
+2. Select action: `contact_energy.refresh_data`
+3. Click "Perform Action"
 
 **Method 2: Automation/Script**
 ```yaml
