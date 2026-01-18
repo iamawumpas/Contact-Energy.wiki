@@ -205,7 +205,7 @@ card_mod:
 ### Customization
 
 1. **Set your address_icp variable**: Change the `address_icp` value at the top (line 4) from `'my_address_icp123'` to match your actual sensor base name
-   - Example: `{% set address_icp = '123_Hamilton Road_st_0000001966tr648' %}`
+   - Example: `{% set address_icp = '123_hamilton_rd_0000001966tr648' %}`
    - This single change updates all sensor references throughout the card
 2. **Update header**: Change `My Address<br>ICP123` to your property address and ICP
 3. **Adjust height**: Modify `height: 500px` to fit your sidebar
