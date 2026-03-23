@@ -21,7 +21,6 @@ A comprehensive card displaying all your account information in a compact, organ
 - ✅ Date formatting
 - ✅ Grouped sensor display by category
 - ✅ Countdown displays for upcoming dates
-- ✅ **Programmatic calculation** of "Days Until Next Bill" from Next Bill Date sensor
 - ✅ Responsive design
 - ✅ Scrollable for long lists
 
@@ -47,7 +46,6 @@ This is a visual representation of how the card appears in Lovelace:
 <tr><td colspan="2" style="padding: 6px 4px; font-weight: 600; background: rgba(255,255,255,0.05);">Next Bill</td></tr>
 <tr><td style="padding: 4px 4px;">Next Bill Date</td><td style="padding: 4px 4px; text-align: right;">2025-02-01</td></tr>
 <tr><td style="padding: 4px 4px;">Days Until Next Bill</td><td style="padding: 4px 4px; text-align: right;">33 days</td></tr>
-<tr><td colspan="2" style="padding: 4px 4px;"><em style="font-size: 11px; opacity: 0.7;">* Calculated from Next Bill Date</em></td></tr>
 <tr><td colspan="2" style="padding: 6px 4px; font-weight: 600; background: rgba(255,255,255,0.05);"><em>(Additional sections: Account Settings, Contract Details, Payment Plans below in full card)</em></td></tr>
 </tbody>
 </table>
@@ -60,10 +58,6 @@ This is a visual representation of how the card appears in Lovelace:
 ```yaml
 type: markdown
 content: >+
-
-  {# CONFIGURATION: Set your entity base name here (change this to match your sensors) #}
-  {% set address_icp = 'my_address_icp123' %}
-
 
   {# Define all entity names that should be formatted as currency ($X.XX) #}
   {% set currency_names = [
@@ -83,41 +77,42 @@ content: >+
   ] %}
 
 
-  {# Define groups and their entities - Uses address_icp variable #}
+  {# Define groups and their entities - Replace with your actual sensor names #}
   {% set groups = [
     ('Account Balance', [
-      ('Current Balance', 'sensor.' + address_icp + '_current_balance'),
-      ('Prepay Debt Balance', 'sensor.' + address_icp + '_prepay_debt_balance'),
-      ('Refund Eligible', 'sensor.' + address_icp + '_refund_eligible'),
-      ('Maximum Refund', 'sensor.' + address_icp + '_maximum_refund')
+      ('Current Balance', 'sensor.my_address_icp123_current_balance'),
+      ('Prepay Debt Balance', 'sensor.my_address_icp123_prepay_debt_balance'),
+      ('Refund Eligible', 'sensor.my_address_icp123_refund_eligible'),
+      ('Maximum Refund', 'sensor.my_address_icp123_maximum_refund')
     ]),
     ('Billing Information', [
-      ('Amount Due', 'sensor.' + address_icp + '_amount_due'),
-      ('Amount Paid', 'sensor.' + address_icp + '_amount_paid'),
-      ('Discount Total', 'sensor.' + address_icp + '_discount_total'),
-      ('Payment Due Date', 'sensor.' + address_icp + '_payment_due_date'),
-      ('Days Until Overdue', 'sensor.' + address_icp + '_days_until_overdue')
+      ('Amount Due', 'sensor.my_address_icp123_amount_due'),
+      ('Amount Paid', 'sensor.my_address_icp123_amount_paid'),
+      ('Discount Total', 'sensor.my_address_icp123_discount_total'),
+      ('Payment Due Date', 'sensor.my_address_icp123_payment_due_date'),
+      ('Days Until Overdue', 'sensor.my_address_icp123_days_until_overdue')
     ]),
     ('Next Bill', [
-      ('Next Bill Date', 'sensor.' + address_icp + '_next_bill_date')
+      ('Next Bill Date', 'sensor.my_address_icp123_next_bill_date'),
+      ('Days Until Next Bill', 'sensor.my_address_icp123_days_until_next_bill')
     ]),
     ('Account Settings', [
-      ('Correspondence Preference', 'sensor.' + address_icp + '_correspondence_preference'),
-      ('Payment Method', 'sensor.' + address_icp + '_payment_method'),
-      ('Billing Frequency', 'sensor.' + address_icp + '_billing_frequency')
+      ('Correspondence Preference', 'sensor.my_address_icp123_correspondence_preference'),
+      ('Payment Method', 'sensor.my_address_icp123_payment_method'),
+      ('Billing Frequency', 'sensor.my_address_icp123_billing_frequency')
     ]),
     ('Contract Details', [
-      ('Account Nickname', 'sensor.' + address_icp + '_account_nickname'),
-      ('ICP', 'sensor.' + address_icp + '_icp'),
-      ('Address', 'sensor.' + address_icp + '_address'),
-      ('Product Name', 'sensor.' + address_icp + '_product_name'),
-      ('Contract Type', 'sensor.' + address_icp + '_contract_type'),
-      ('Contract Status', 'sensor.' + address_icp + '_contract_status')
+      ('Account Nickname', 'sensor.my_address_icp123_account_nickname'),
+      ('ICP', 'sensor.my_address_icp123_icp'),
+      ('Address', 'sensor.my_address_icp123_address'),
+      ('Product Name', 'sensor.my_address_icp123_product_name'),
+      ('Contract Type', 'sensor.my_address_icp123_contract_type'),
+      ('Contract Status', 'sensor.my_address_icp123_contract_status')
     ]),
     ('Payment Plans', [
-      ('Direct Debit', 'sensor.' + address_icp + '_is_direct_debit'),
-      ('Smooth Pay', 'sensor.' + address_icp + '_is_smooth_pay'),
-      ('Prepay', 'sensor.' + address_icp + '_is_prepay')
+      ('Direct Debit', 'sensor.my_address_icp123_is_direct_debit'),
+      ('Smooth Pay', 'sensor.my_address_icp123_is_smooth_pay'),
+      ('Prepay', 'sensor.my_address_icp123_is_prepay')
     ])
   ] %}
 
@@ -204,9 +199,7 @@ card_mod:
 
 ### Customization
 
-1. **Set your address_icp variable**: Change the `address_icp` value at the top (line 4) from `'my_address_icp123'` to match your actual sensor base name
-   - Example: `{% set address_icp = '123_hamilton_rd_0000001966tr648' %}`
-   - This single change updates all sensor references throughout the card
+1. **Replace sensor names**: Change all instances of `my_address_icp123` to match your actual sensor entity IDs
 2. **Update header**: Change `My Address<br>ICP123` to your property address and ICP
 3. **Adjust height**: Modify `height: 500px` to fit your sidebar
 4. **Add/Remove groups**: Modify the `groups` list to show only sensors you want
@@ -221,7 +214,7 @@ card_mod:
 
 Display just your current balance:
 
-<table>[codyc1515](https://github.com/codyc1515)
+<table>
   <tr>
     <td style="vertical-align: top; padding-right: 12px;">
       <strong>Preview</strong><br>
@@ -241,15 +234,8 @@ icon: mdi:currency-usd</code></pre>
 
 Show upcoming payment information:
 
-<table>
-  <tr>
-    <td style="vertical-align: top; padding-right: 12px;">
-      <strong>Preview</strong><br>
-      <img src="https://raw.githubusercontent.com/iamawumpas/Contact-Energy/main/assets/payment_due_card.png" alt="Payment Due Card" style="max-width: 220px; height: auto;">
-    </td>
-    <td style="vertical-align: top;">
-      <strong>YAML</strong>
-      <pre><code>type: entities
+```yaml
+type: entities
 title: Payment Due
 entities:
   - entity: sensor.my_address_icp123_amount_due
@@ -258,10 +244,8 @@ entities:
     name: Due Date
   - entity: sensor.my_address_icp123_days_until_overdue
     name: Days Remaining
-    icon: mdi:calendar-clock</code></pre>
-    </td>
-  </tr>
-</table>
+    icon: mdi:calendar-clock
+```
 
 ### Contract Information Card
 
@@ -344,65 +328,156 @@ period:
 
 ---
 
+## Energy Dashboard Sensors
+
+Use these sensors in Home Assistant's Energy configuration:
+- **Grid consumption**: `sensor.{address}_{icp}_paid_energy`
+- **Free/off-peak tracking**: `sensor.{address}_{icp}_free_energy`
+
+Both are `total_increasing` kWh sensors backed by imported statistics. Configure them under **Settings → Dashboards → Energy**.
+
+---
+
 ## ApexCharts Examples
 
-⚠️ **Usage sensors not yet implemented** - These examples are placeholders for future functionality.
+Use the `sensor.{address}_{icp}_usage` attributes for charting. Attribute maps:
+- `hourly_paid_usage` / `hourly_free_usage` (ISO timestamps)
+- `daily_paid_usage` / `daily_free_usage` (YYYY-MM-DD)
+- `monthly_paid_usage` / `monthly_free_usage` (YYYY-MM)
 
-### Daily Usage Chart
+Reference templates live in the repo under `assets/apexcharts_card_-_*.yaml` (placeholders to copy/paste and customize your entity IDs).
+
+### Daily Usage (paid vs free)
+
+**⚠️ Important:** This configuration includes timezone fixes to prevent date shifting issues in charts where free usage might appear on incorrect days (e.g., showing on Friday instead of Saturday).
+
+```yaml
+type: custom:apexcharts-card
+all_series_config:
+  stroke_width: 2
+  show:
+    legend_value: false
+update_interval: 6h
+header:
+  show: true
+  title: Daily Usage
+graph_span: 35d
+now:
+  show: false
+  label: Now
+apex_config:
+  chart:
+    height: 200px
+    type: bar
+    stacked: true
+  legend:
+    show: true
+    position: top
+    horizontalAlign: center
+  xaxis:
+    type: datetime
+    tickPlacement: "on"
+    tickAmount: 10
+    labels:
+      format: dd MMM
+      datetimeUTC: false
+      show: true
+      rotate: -90
+      rotateAlways: true
+      hideOverlappingLabels: true
+      showDuplicates: false
+  yaxis:
+    min: 0
+    title:
+      text: kWh
+series:
+  - entity: sensor.my_address_icp123_usage_2  # Replace with your usage sensor
+    attribute: daily_paid_usage
+    name: Paid
+    type: column
+    data_generator: |
+      return entity.attributes.daily_paid_usage ? 
+        Object.entries(entity.attributes.daily_paid_usage).map(([date, value]) => {
+          // Parse date manually to avoid timezone issues
+          const [year, month, day] = date.split('-').map(Number);
+          const utcDate = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+          return [utcDate.getTime(), value];
+        }) : [];
+    color: "#FEB019"
+    group_by:
+      func: sum
+      fill: zero
+      duration: 1d
+  - entity: sensor.my_address_icp123_usage_2  # Replace with your usage sensor
+    attribute: daily_free_usage
+    name: Free
+    type: column
+    data_generator: |
+      return entity.attributes.daily_free_usage ? 
+        Object.entries(entity.attributes.daily_free_usage)
+          .filter(([date, value]) => {
+            // Only show free usage on weekends (Saturday=6, Sunday=0)
+            const [year, month, day] = date.split('-').map(Number);
+            const checkDate = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+            const dayOfWeek = checkDate.getUTCDay();
+            return dayOfWeek === 0 || dayOfWeek === 6; // Sunday=0, Saturday=6
+          })
+          .map(([date, value]) => {
+            // Parse date manually to avoid timezone issues  
+            const [year, month, day] = date.split('-').map(Number);
+            const utcDate = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+            return [utcDate.getTime(), value];
+          }) : [];
+    color: "#008FFB"
+    group_by:
+      func: sum
+      fill: zero
+      duration: 1d
+```
+
+**Key Features:**
+- **Timezone-safe date parsing**: Uses `Date.UTC()` to avoid browser timezone interpretation issues
+- **Weekend filtering**: Free usage only displays on weekends (Saturday/Sunday) as intended by Contact Energy's free hours program
+- **Stacked bars**: Shows both paid and free usage in a single chart
+- **Centered bars**: Uses noon time (12:00:00) to properly center daily bars on the chart
+
+### Hourly Usage (last 14 days)
 
 ```yaml
 type: custom:apexcharts-card
 header:
   show: true
-  title: Daily Energy Usage
-graph_span: 7d
+  title: Hourly Usage (Paid)
+graph_span: 14d
 series:
-  - entity: sensor.my_address_icp123_daily_usage
-    name: Usage
+  - name: Paid kWh
     type: column
-    group_by:
-      func: max
-      duration: 1d
+    data_generator: |
+      const attr = states['sensor.my_address_icp123_usage']?.attributes?.hourly_paid_usage || {};
+      return Object.keys(attr).sort().map(key => ({ x: key, y: Number(attr[key]) }));
 yaxis:
   - decimals: 2
-    apex_config:
-      title:
-        text: kWh
 ```
 
-### Cost vs Usage Chart
+### Monthly Usage (18 months)
 
 ```yaml
 type: custom:apexcharts-card
 header:
   show: true
-  title: Energy Cost & Usage
-graph_span: 30d
+  title: Monthly Usage (Paid)
+graph_span: 18mon
 series:
-  - entity: sensor.my_address_icp123_daily_usage
-    name: Usage (kWh)
+  - name: Paid kWh
     type: column
-    group_by:
-      func: sum
-      duration: 1d
-  - entity: sensor.my_address_icp123_daily_cost
-    name: Cost (NZD)
-    type: line
-    group_by:
-      func: sum
-      duration: 1d
-    yaxis_id: cost
+    data_generator: |
+      const attr = states['sensor.my_address_icp123_usage']?.attributes?.monthly_paid_usage || {};
+      return Object.keys(attr).sort().map(key => ({ x: key, y: Number(attr[key]) }));
 yaxis:
-  - id: usage
-    apex_config:
-      title:
-        text: kWh
-  - id: cost
-    opposite: true
-    apex_config:
-      title:
-        text: NZD
+  - decimals: 2
 ```
+
+> Tip: Copy these into your own `apexcharts_card_-_*.yaml` files (see `assets/`) and replace `sensor.my_address_icp123_usage` with your entity.
 
 ---
 
