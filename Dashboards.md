@@ -349,6 +349,8 @@ Reference templates live in the repo under `assets/apexcharts_card_-_*.yaml` (pl
 
 ### Daily Usage (paid vs free)
 
+![alt](/iamawumpas/Contact-Energy/raw/main/assets/apexcharts_card_-_hourly_usage_image.png)
+
 **⚠️ Important:** This configuration includes timezone fixes to prevent date shifting issues in charts where free usage might appear on incorrect days (e.g., showing on Friday instead of Saturday).
 
 ```yaml
@@ -443,6 +445,8 @@ series:
 
 ### Hourly Usage (last 14 days)
 
+![alt](/iamawumpas/Contact-Energy/raw/main/assets/apexcharts_card_-_daily_usage_image.png)
+
 ```yaml
 type: custom:apexcharts-card
 header:
@@ -460,6 +464,8 @@ yaxis:
 ```
 
 ### Monthly Usage (18 months)
+
+![alt](/iamawumpas/Contact-Energy/raw/main/assets/apexchart_card_-_monthly_usage_image.png)
 
 ```yaml
 type: custom:apexcharts-card
